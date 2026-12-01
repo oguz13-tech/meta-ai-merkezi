@@ -1,0 +1,105 @@
+META AI KÜTÜPHANE TOPLU İNDİRİCİ 2.1
+23.11.2026
+
+KULLANIM
+1. Chrome'da https://www.meta.ai/create adresini açın. Kendi hesabınızda oturum açık olmalı.
+2. Medya > Oluşturulanlar kütüphanesinde kalın. Sekmeyi tarama boyunca görünür tutun.
+3. Sağ alttaki 2.1 panelini kullanın:
+   - Yalnız tara: Kütüphaneyi dolaşır, listeye ekler; yeni indirme başlatmaz.
+   - 3 görsel dene: En fazla üç doğrulama/indirme denemesi yapar. Hata varsa üç başarılı dosya oluşmayabilir.
+   - Tara + tümünü indir: Baştan tarayıp güncel bağlantıları bulur ve bekleyenleri indirir.
+   - Duraklat: Tarama ve yeni indirmeler durur. Başlamış dosyalar bitebilir.
+   - Taramaya kaldığı yerden devam: Kayıtlı konumdan YALNIZ TARAMAYA devam eder.
+   - Bekleyenleri indir: Kaydedilmiş bağlantıları deneyerek kalanlardan devam eder.
+     Süresi dolan bağlantıları açık kütüphaneden otomatik yeniler; yeniden tarama
+     düğmesine tekrar tekrar basmak gerekmez. İndirilen dosyalar tekrar kaydedilmez.
+4. Varsayılan çıktı klasörü: Chrome İndirilenler > MetaAI_Kutuphanem_v21.
+5. Ayarlar ve kurtarma bölümünde alt klasör, önek, bekleme aralığı ve en kısa kenar sınırı değiştirilebilir.
+   Kaydedilmiş dosyalar yer değiştirmez; ayarlar yeni başlayacak dosyalara uygulanır.
+
+SONUÇLARIN ANLAMI
+- Toplam tekil indirilen (24.11.2026): Panel başlığında tekil indirme toplamı olarak görünür;
+  panel küçültülünce de görünür kalır. Aynı kütüphane tekrar tarandığında ve Chrome yeniden
+  açıldığında kayıtlı toplam korunur. Yeni ve başarıyla indirilen farklı görseller toplama
+  eklenir; aynı SHA-256 içeriği ikinci kez sayılmaz. Merkezi arşivde doğrulanan önceki
+  indirmeler de dahildir. Hatalı, bekleyen ve süren indirmeler başarılı sayılmaz.
+  Bu toplam eklentinin kayıtlı geçmişine dayanır; "Listeyi sıfırla" geçmişi de sıfırlar.
+- Bulunan kayıt: Aynı görselin farklı bağlantılarını da içerebilir; tekil görsel toplamı
+  değildir. Tekil indirilen sayısıyla bölünüp indirme yüzdesi olarak yorumlanmamalıdır.
+- Doğrulanan: İndirilecek dosyanın görüntü olarak açıldığı, boyutları, türü ve SHA-256 kimliği
+  kontrol edildi; Chrome kaydetmenin bittiğini bildirdi. Kaydedilen dosyanın byte boyutu karşılaştırıldı.
+- Aynı dosya: Doğrulanmış byte içeriği daha önce kaydedilen dosyayla aynı; ikinci kopya kaydedilmez.
+- Hata: Kaynak alınamadı, dosya bozuk/düşük çözünürlüklü veya Chrome indirmeyi tamamlayamadı.
+- Kontrol: Kesinti, kayıp Chrome kaydı veya dosya uyuşmazlığı var. Başarılı sayılmaz.
+- Listenin sonu gözlendi: 15 saniye boyunca alt uçta yeni kaynak/yükseklik görülmedi.
+  Meta AI hesap toplamı bağımsız olarak bilinmediği için eksiksizlik garantisi değildir.
+- Sınır, gizlenen sekme, yüklenmeyen kaynak veya kesinti: Tarama tamamlanmış sayılmaz.
+
+HATA VE KURTARMA
+- Tara + tümünü indir, Bekleyenleri indir ve merkezin arşiv işlemlerinde bağlantı
+  yenileme otomatik açıktır. Eski tarihli ama çalışan bağlantılar gereksiz yere engellenmez.
+- HTTP 403/404/410 ile alınamayan görsel bağlantıları beklemeden sonra açık ve görünür
+  kütüphane sekmesinden yeniden toplanır; kalan indirmeler otomatik devam eder.
+  Mevcut indirme geçmişi, merkezi arşiv ve aynı SHA-256 içeriğini atlama kontrolü korunur.
+- Duraklat, otomatik yenilemeyi de durdurur. Yalnız tara ve 3 görsel dene kendiliğinden
+  sınırsız indirmeye dönüşmez. Oturum hatası (401), hız sınırı (429), bozuk dosya ve
+  belirsiz disk kayıtları otomatik başarılı sayılmaz; mevcut duraklatma/kontrol yolu korunur.
+- Aynı bağlantı üç denemede de alınamazsa veya iki otomatik turda kalan kayıtlarda
+  ilerleme olmazsa anlaşılır durum mesajıyla durur; kayıtlar silinmez ve sonsuz tarama yapılmaz.
+- Retry-After ve artan bekleme süresi uygulanır. Süre bitmeden başlatma engellenir.
+- Süresi dolan bağlantı aynı boyutta veya daha küçük kaynakla yeniden bulunsa da yenilenir.
+- Hatalıları sıraya al: Yeniden denenebilir hataları hazırlar; indirmeyi kendiliğinden açmaz.
+- Disk kayıtlarını kontrol et: Kaydedilmiş dosya/kayıt eksiklerini kontrol durumuna alır.
+  Chrome'un dosya varlığı bilgisi gecikmeli güncellenebilir; diskte de kontrol edin.
+- Kontrol kayıtlarını kurtar: Önce dosyaları diskte kontrol edin. Onayınızla tekrar sıraya alınır.
+  Dosya gerçekten mevcutsa bu işlem bir kopya oluşturabilir; otomatik üzerine yazılmaz.
+- Listeyi sıfırla: Eklenti listesini temizler. Bilgisayardaki görselleri silmez.
+  Sıra numarası geri alınmaz; mevcut dosyalar korunur. Geçmiş sıfırlanınca tekrar indirme olabilir.
+- Chrome/sekme yenilenince kuyruk ve doğrulama kayıtları korunur.
+  Kesilmiş tarama otomatik tamamlanmış sayılmaz. Yeniden tarama veya konumdan devam kullanın.
+- Kaybolan/yarım kalan başlatma kaydı körlemesine tekrar edilmez; kontrol durumuna alınır.
+
+RAPOR
+CSV raporunda durum, gerçek çözünürlük, boyut, SHA-256, gerçek kaydedilen dosya yolu ve hata bulunur.
+İmzalı/geçici erişim bağlantıları varsayılan rapora yazılmaz.
+Rapor CSV dosyası oluşturulduktan sonra indirmenin tamamlandığını Chrome'dan da kontrol edin.
+
+SINIRLAR
+- Bu sürüm görüntüler içindir; video indirme ve yeni görsel üretme yapmaz.
+- Yalnız güncel 'Oluşturulanlar' sayfasındaki generated-image kartları kullanılır.
+  Meta AI arayüzü değişirse tarama durabilir; başka alanlardan rastgele görsel seçilmez.
+- HTTPS Meta AI, fbcdn.net ve cdninstagram.com kaynakları desteklenir.
+  Blob-only, canvas-only, CSS arka plan veya farklı CDN kaynakları otomatik başarılı sayılmaz.
+- Sayfada bulunmayan/gizli/silinmiş medya keşfedilemez. Filtreli liste yalnız o görünümü tarar.
+- Kaynak çözünürlüğü ve dosya doğrulanır; platformun 'orijinal' dosyası olduğu garanti edilmez.
+  Görsel büyütülmez, yeniden sıkıştırılmaz; doğrulanan aynı byte içeriği kaydedilir.
+- JPEG, PNG, WEBP, GIF ve tarayıcının çözebildiği AVIF desteklenir. SVG desteklenmez.
+- Varsayılan dosya sınırı 64 MB; kuyruk sınırı 25.000 kayıt; tarama sınırı 3.500 adım.
+- Aynı anda en çok iki doğrulama/indirme işi vardır. Başlangıçlar arasında varsayılan 1,5 saniye beklenir.
+- 2.0 eklentisinin ayrı Chrome kimliğindeki geçmişi 2.1'e otomatik aktarılmaz.
+  Bu yüzden farklı çıktı klasörü kullanılır; eski klasörler değiştirilmez.
+- Hesap ayrımı görünen profil adına dayanır. Aynı görünen adlı farklı hesaplarda ayrı klasör ve
+  kontrol edilmiş liste kullanın; tarama sırasında hesap değiştirmeyin.
+- Büyük kütüphanenin tamamında uzun süreli canlı kabul testi henüz yapılmadı.
+
+YENİDEN KURULUM
+1. Bu klasörü sabit konumda saklayın.
+2. Chrome'da chrome://extensions sayfasını açın.
+3. Eski 2.0 sürümünü kapatın; aynı anda iki sürüm açık kalmasın.
+4. Geliştirici modu açıkken Paketlenmemiş öğe yükle ile bu manifest.json dosyasının klasörünü seçin.
+5. Meta AI sekmesini yenileyin. Panelde 2.1 görünmeli.
+KURULUM_KOLAYLASTIR.bat yalnız klasörü ve Chrome Uzantılar ekranını açar.
+
+CANLI TEST İÇİN ÖNERİLEN SONRAKİ ADIM
+İlk üç dosya onaylandı. Daha büyük bir turda Tara + tümünü indir ile başlayıp
+paneli ve dosyaları kontrol ederek ilerleyin. Büyük canlı kütüphane sonuçları henüz ölçülmedi.
+
+24.11.2026 / 2.2.4: Başarılı indirmeler dosya adı ve konumundan bağımsız hatırlanır. Listeyi sıfırla kalıcı tekrar indirme korumasını silmez. Chrome indirme geçmişi temizlense de aynı görsel yeniden kaydedilmez.
+
+
+24.11.2026 / 2.2.5 — İndirme sonrası Medya temizliği
+Merkezde tüm üretim işi ve son arşiv doğrulaması bittikten sonra, bağımsız indiricide tüm kuyruk tamamlanınca doğrulanmış görseller Meta AI Medya sekmesinden silinir. Her seri arasında silinmez. Yerel dosyalar ve kalıcı indirme geçmişi korunur. Silmeden hemen önce fiziksel kopya yeniden denetlenir. Eksik kopya, duraklatma ve etkin indirme silmeyi engeller. Yalnız tara ve 3 görsel dene temizlik yapmaz. Merkezde eski başlangıç görselleri korunur. Silme başarısızsa merkez işi kontrol bekler; Devam et ile yalnız temizlik yeniden denenir. Test: 115 Python, 56 Node; iki sentetik görselde gerçek eklentiyle indirme/silme/yenileme geçti. Gerçek hesapta toplu silme denenmedi.
+
+01.12.2026 / 2.2.23 — Disk alanı ve Medya koruması
+Merkez, yeni indirmeden önce Chrome indirme ve yerel arşiv klasörlerinin bulunduğu disklerde dosya alanına ek olarak 512 MiB boş alan bırakır. Alan azalırsa iş bekler. Chrome disk dolduğunu bildirirse bağımsız indiricide de bekleyen kayıtlar korunur. Alan açıldıktan sonra bekleyen indirmeler sürdürülebilir.
+Medya temizliği, Merkezde etkin temizleme emrine ait kaynaklarla sınırlıdır. Silme öncesi aynı işin yerel arşiv kopyasının SHA-256 özeti yeniden hesaplanır. Bağımsız indirici Meta Medya’daki görselleri korur.

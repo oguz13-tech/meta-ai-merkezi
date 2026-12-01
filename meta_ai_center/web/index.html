@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meta AI Üretim Merkezi</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/product-pilot.js" defer></script></head>
+<body><aside class="sidebar"><div class="brand"><span class="mark">M</span><div>Meta AI<span>ÜRETİM MERKEZİ</span></div></div>
+<nav aria-label="Ana menü"><button data-tab="production" class="nav active">Üretim · Aynı sohbet</button><button data-tab="product-pilot" class="nav">Ürün arka planı · Excel</button><button data-tab="accounts" class="nav">Hesap havuzu</button><button data-tab="enroll" class="nav">Yeni hesap aç</button><button data-tab="archive" class="nav">Arşiv ve ayarlar</button></nav>
+<div class="sidebar-foot"><span class="dot"></span> Bilgisayarında çalışır<br><small>Üretim · İndirme · Kalıcı arşiv</small></div></aside>
+<main><header><div><div class="eyebrow">ÇALIŞMA ALANI</div><h1 id="page-title">Üretim</h1><p>Referansını seç, akışını hazırla, sonuçlarını takip et.</p></div><div class="header-actions"><div id="connection" class="pill">Merkeze bağlanıyor</div><button id="stop-all" class="secondary">Tüm işleri duraklat</button><button id="shutdown" class="secondary">Güvenle kapat</button></div></header>
+<div id="shutdown-status" class="notice warning" role="status" hidden></div>
+<div id="preflight-alert" class="notice warning" hidden><span id="preflight-summary" role="status"></span> <button id="preflight-open" class="secondary">Kontrolleri aç</button></div>
+<div class="notifications"><div id="connection-alert" class="notice error" role="alert" aria-atomic="true" hidden></div><div id="enrollment-alert" class="notice error" role="alert" aria-atomic="true" hidden></div><div id="profile-recovery" class="notice warning" hidden><div role="status">Tarayıcı bağlantısı kesildi. Mevcut profili aşağıdaki düğmeyle yeniden açabilirsiniz.</div><div id="recovery-buttons" class="row-buttons"></div></div><div id="notice" class="notice" role="status" hidden></div></div>
+<div id="handoff-alert" class="notice" hidden>Hesap bekleyen üretim var. <button id="handoff-open" class="secondary">Bekleyen üretimi aç</button></div>
+<dialog id="handoff-dialog" aria-labelledby="handoff-title">
+  <div class="card-title"><h2 id="handoff-title">Hesap bekliyor</h2><button id="handoff-close" class="text-button">Kapat</button></div>
+  <p>Üretim, kullanılabilir bir hesap doğrulanınca devam eder.</p>
+  <label>Bekleyen çalışma<select id="handoff-work"></select></label>
+  <label>Hesap<select id="handoff-account"></select></label>
+  <p id="handoff-capacity" class="hint" role="status"></p>
+  <ul id="handoff-reasons" aria-label="Hesapların bekleme nedenleri"></ul>
+  <div id="handoff-bind" hidden><label>Hesaba ait Meta sohbet adresi<input id="handoff-chat" type="url" placeholder="https://www.meta.ai/prompt/…"></label><label>Sohbette sıradaki adım<select id="handoff-step"><option value="">Kayıtlı adımdan devam et</option><option value="reference">Referansı yükle ve ilk talimattan başla</option><option value="prompt2">İkinci hazırlık talimatını gönder</option><option value="prompt3">Görsel üretim talimatını gönder</option><option value="repeat">Dördüncü talimatı gönder</option></select></label></div>
+  <p id="handoff-status" role="status"></p>
+  <div class="actions"><button id="handoff-pool" class="secondary">Hesap havuzunu aç</button><button id="handoff-resume" class="primary">Yeni hesap açıldı devam et</button></div>
+</dialog>
+<section class="stats" aria-label="Genel durum"><article><span>Oturumu hazır hesap</span><strong id="ready-count">0</strong></article><article><span>Arşivde kayıtlı dosya</span><strong id="file-count">0</strong></article><article><span>Devam eden iş</span><strong id="running-count">0</strong></article><article><span>Kontrol bekleyen</span><strong id="review-count">0</strong></article></section>
+<section id="production" class="tab"><article id="flow-library" class="card"><div class="card-title"><h2>Kayıtlı akışlar</h2><span id="flow-count" class="badge">0 akış</span></div><div class="field-row"><label>Akış seç<select id="flow-select"><option value="">Yeni akış / taslak</option></select></label><button id="new-flow" class="secondary">Yeni akış hazırla</button></div><label>Akış adı<input id="flow-name" maxlength="100" placeholder="Örneğin Botanik · Yeşil yapraklar"></label><div class="actions"><button id="save-flow-copy" class="secondary">Kopyasını kaydet</button><button id="save-draft" class="primary">Akışı kaydet</button></div><p id="flow-status" class="hint" role="status">Akışlarını önceden hazırlayıp kaydedebilir, buradan seçerek düzenleyebilirsin.</p></article><div class="workspace"><article class="card recipe"><div class="card-title"><h2>Üretim akışı</h2><span class="badge">1 referans · 4 prompt</span></div>
+<label class="upload" for="reference"><span id="reference-label">Referans görsel seç</span><small>PNG, JPEG veya WEBP · En fazla 16 MB</small><input id="reference" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label><img id="preview" alt="Referans görsel önizlemesi" hidden>
+<div class="prompts"><label><span>01 <b>İlk hazırlık talimatı</b></span><textarea id="prompt1" rows="3"></textarea></label><label><span>02 <b>İkinci hazırlık talimatı</b></span><textarea id="prompt2" rows="3"></textarea></label><label><span>03 <b>Görsel üretim talimatı</b></span><textarea id="prompt3" rows="4"></textarea></label><label><span>04 <b>Sonraki seriler için ek talimat</b></span><textarea id="prompt4" rows="2"></textarea></label></div>
+<div class="field-row"><label>Seri başına hedef<input id="batch-size" type="number" min="1" max="100" value="20"></label><label>Hesap başına seri sınırı<input id="max-cycles" type="number" min="0" max="10000" value="1"><small>0: Kullanım sınırına kadar devam</small></label></div>
+<label>Başlatma biçimi<select id="chat-mode"><option value="continue">Kayıtlı sohbetten devam et</option><option value="new">Yeni bir sohbetle seri başlat</option><option value="bind">Mevcut Meta sohbetini bağla</option></select></label><div id="series-bind" hidden><label>Hesaba ait Meta sohbet adresi<input id="series-chat" type="url" placeholder="https://www.meta.ai/prompt/…"></label><label>Sohbette sıradaki adım<select id="series-step"><option value="">Kayıtlı adımdan devam et</option><option value="reference">Referansı yükle ve ilk talimattan başla</option><option value="prompt2">İkinci hazırlık talimatını gönder</option><option value="prompt3">Görsel üretim talimatını gönder</option><option value="repeat">Dördüncü talimatı gönder</option></select></label><p class="hint">Sohbeti bağlamak için tek hesap seçin.</p></div><p class="hint">Talimatlar aynı sohbette ayrı mesajlar olarak gönderilir. Sonraki turlarda yalnızca dördüncü talimat tekrarlanır.</p><div class="actions"><button id="start" class="primary">Seçili akışla üretimi başlat <span>→</span></button></div></article>
+<div><article class="card"><div class="card-title"><h2>Kullanılacak hesaplar</h2><button id="select-ready" class="text-button">Hazırları seç</button></div><div id="account-selection" class="empty">Önce hesap havuzuna bir hesap ekle.</div></article><article class="card"><div class="card-title"><h2>Son hareketler</h2><span class="live">● Canlı</span></div><div id="events" class="events empty">Henüz işlem yok.</div></article></div></div>
+<article class="card"><div class="card-title"><h2>Üretim oturumları</h2><span class="muted">Kesintiden sonra kayıtlar korunur</span></div><div id="runs" class="table-wrap empty">Henüz üretim başlatılmadı.</div></article></section>
+<section id="product-pilot" class="tab" hidden>
+  <article class="card">
+    <div class="card-title"><h2>Excel’den ürün seçimi</h2></div>
+    <p>Her farklı üründen bir kaynak fotoğraf seçilir. Deneme için ilk 20 ürünü, toplu iş için en fazla 15.000 ürünü seçebilirsiniz.</p>
+    <div class="field-row">
+      <label>Ürün listesi (.xlsx)<input type="file" id="pilot-file" accept=".xlsx"></label>
+      <label>Liste kapsamı<select id="pilot-limit"><option value="15000">Tüm dolu Görsel 1–8 hücreleri</option><option value="20">İlk 20 görsel hücresi</option></select></label>
+      <button id="pilot-import" class="secondary" disabled>Listeyi hazırla</button>
+    </div>
+    <label id="pilot-batches-field" hidden>Kayıtlı deneme<select id="pilot-batches"></select></label>
+  </article>
+  <article id="pilot-setup" class="card" hidden>
+    <div class="card-title"><h2 id="pilot-batch-title">Deneme ayarları</h2><span id="pilot-count" class="badge"></span></div>
+    <label id="pilot-single-account">Meta AI hesabı<select id="pilot-account"><option value="">Hazır hesap seç</option></select></label>
+    <fieldset id="pilot-bulk-accounts" hidden><legend>Toplu işlem hesapları</legend>
+      <p id="pilot-account-limit" class="hint"></p>
+      <div id="pilot-account-choices"></div>
+    </fieldset>
+    <small id="pilot-account-hint" class="muted" hidden>Önce Hesap havuzu bölümünde bir hesabın oturumunu kontrol et.</small>
+    <label>Ortak düzenleme talimatı<textarea id="pilot-prompt" rows="5" maxlength="8000"></textarea></label>
+    <p class="hint">Bir fotoğrafa farklı talimat vermek için ürün satırındaki talimat düğmesini açın.</p>
+    <div class="actions"><button id="pilot-save-prompts" class="secondary" disabled>Talimatları kaydet</button><button id="pilot-start" class="primary" disabled>Canlı denemeyi başlat</button><button id="pilot-balance" class="secondary" hidden disabled>Bekleyen işleri dengele</button></div>
+  </article>
+  <div id="pilot-status" class="notice" role="status" hidden></div>
+  <article id="pilot-list" class="card" hidden>
+    <div class="card-title"><h2>Ürün ve görsel işleri</h2><span id="pilot-progress" class="muted"></span></div>
+    <div id="pilot-exports" class="row-buttons" hidden><button id="pilot-download-excel" class="secondary">Çıktı Excel’ini indir</button><button id="pilot-download-skipped" class="secondary">Atlananlar raporunu indir</button></div>
+    <div id="pilot-media-summary" class="media-summary" hidden>
+      <div id="pilot-media-stats"></div>
+      <button id="pilot-retry-media" type="button" class="secondary" hidden>Temizliği yeniden dene</button>
+    </div>
+    <div id="pilot-exports" class="row-buttons" hidden><button id="pilot-download-excel" class="secondary">Çıktı Excel’ini indir</button><button id="pilot-download-skipped" class="secondary">Atlananlar raporunu indir</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Ürün kodu</th><th>Excel kaynağı</th><th>Talimat</th><th>Durum</th><th id="pilot-media-column" hidden>Medya temizliği</th><th>Sonuç</th></tr></thead><tbody id="pilot-rows"></tbody></table></div>
+    <div id="pilot-pagination" class="row-buttons" hidden><button id="pilot-prev" class="secondary">Önceki sayfa</button><span id="pilot-page-number"></span><button id="pilot-next" class="secondary">Sonraki sayfa</button></div>
+    <section id="pilot-item-editor" hidden>
+      <div class="card-title"><h3 id="pilot-item-title">Fotoğraf talimatı</h3><button type="button" id="pilot-item-close" class="text-button">Talimatı kapat</button></div>
+      <div class="pilot-edit-layout"><figure class="pilot-edit-source">
+        <figcaption>Kaynak fotoğraf</figcaption>
+        <img id="pilot-item-photo" alt="Talimatı düzenlenen ürünün kaynak fotoğrafı" hidden>
+        <p class="hint" id="pilot-item-photo-info" role="status"></p>
+        <button type="button" id="pilot-item-photo-retry" class="text-button" hidden>Fotoğrafı yeniden yükle</button>
+      </figure><label>Bu fotoğraf için talimat<textarea id="pilot-item-text" rows="6" maxlength="8000"></textarea></label></div>
+      <p id="pilot-item-mode" class="hint"></p>
+      <div class="actions" id="pilot-item-actions"><button id="pilot-item-reset" class="text-button">Ortak talimatı kullan</button><button id="pilot-item-save" class="secondary">Talimatları kaydet</button></div>
+    </section>
+  </article>
+  <article id="pilot-review" class="card" hidden>
+    <div class="card-title"><h2 id="pilot-review-title">Görsel karşılaştırması</h2><button id="pilot-close-review" class="text-button">Karşılaştırmayı kapat</button></div>
+    <p id="pilot-review-info"></p>
+    <div class="pilot-comparison">
+      <figure><figcaption>Kaynak fotoğraf</figcaption><div><img id="pilot-source" alt="Excel’deki kaynak ürün fotoğrafı" hidden><span id="pilot-source-info"></span></div></figure>
+      <figure><figcaption>Meta AI sonucu</figcaption><div><img id="pilot-result" alt="Meta AI tarafından düzenlenen ürün fotoğrafı" hidden><span id="pilot-result-info"></span></div></figure>
+    </div>
+    <fieldset id="pilot-verdict" hidden><legend>Görsel kontrolü</legend>
+      <p>Ürünün rengini, şeklini, yönünü, yazılarını, ambalajını ve parça sayısını karşılaştır.</p>
+      <label>Sonuç<select id="pilot-decision"><option value="">Değerlendirme seç</option><option value="approve">Arka plan değişti, ürün korundu</option><option value="unchanged">Arka plan değişmedi</option><option value="changed">Ürün veya ambalaj değişti</option><option value="other">Başka bir görsel sorunu var</option></select></label>
+      <label id="pilot-link-choice" class="choice" hidden><input id="pilot-send-link" type="checkbox" checked>Onaylanan fotoğrafı Link Merkezi’ne gönder</label>
+      <div class="actions"><button id="pilot-submit-review" class="primary" disabled>Değerlendirmeyi kaydet</button></div>
+    </fieldset>
+    <p id="pilot-link-info" hidden></p>
+    <button id="pilot-recover-reply" class="secondary" hidden>Görseli aynı sohbetten indir</button>
+    <button id="pilot-retry-link" class="secondary" hidden>Link Merkezi’ni yeniden dene</button>
+  </article>
+</section>
+<section id="accounts" class="tab" hidden><article class="card"><h2>Mevcut hesap ekle</h2><div class="field-row"><label>Hesap adı<input id="account-label" maxlength="100" placeholder="Örneğin Hesap 001"></label><label>E-posta (isteğe bağlı)<input id="account-email" type="email" placeholder="hesap@ornek.com"></label><button id="add-account" class="primary">Havuza ekle</button></div><p class="hint">Hesabı ekledikten sonra “Profili aç” ile ayrı oturumunu aç. Giriş tamamlanınca “Oturumu kontrol et” kullan.</p></article>
+<article class="card"><div class="card-title"><h2>Hesap havuzu</h2><span class="badge" id="account-total">0 hesap</span></div><div id="accounts-table" class="table-wrap empty">Henüz hesap yok.</div></article>
+<article id="pair-card" class="card" hidden><h2>Mevcut Chrome ile eşleştir</h2><p>İndirici eklentisinin menüsünde “Merkeze bağlan” alanına bu kodu gir. Kod 10 dakika geçerli ve tek kullanımlıktır.</p><div class="pair-row"><output id="pair-code"></output><button id="copy-pair" class="secondary">Kodu kopyala</button></div></article></section>
+<section id="enroll" class="tab" hidden><article class="card narrow"><div class="card-title"><h2>Hesap havuzunu büyüt</h2><span class="badge">GrabMail · Ücretsiz API</span></div><p>Her hesap kendi e-posta adresi ve ayrı tarayıcı oturumuyla hazırlanır. Yalnız Meta AI oturumu doğrulanan hesap hazır sayılır.</p>
+<fieldset><legend>15.000 görsel için kapasite hesabı</legend><div class="field-row"><label>Çalışma süresi (gün)<input id="capacity-days" type="number" min="1" max="365" value="7"></label><label>Hesap başına doğrulanmış günlük görsel<input id="capacity-rate" type="number" min="1" max="15000" placeholder="Ölçülen adet"></label></div><p id="capacity-estimate" role="status"></p></fieldset>
+<div class="field-row"><label>Oluşturulacak hesap adedi<input id="enroll-count" type="number" min="1" max="500" value="1"></label><label>E-posta alan adı<select id="enroll-domain"><option>grabmail.io</option><option>mixozia.com</option><option>linqmail.com</option></select></label></div>
+<label class="choice"><input id="auto-identity" type="checkbox" checked><span>Kayıt adı ve yetişkin doğum tarihi otomatik oluşturulsun</span></label><label>Kayıtta kullanılacak ad<input id="enroll-name" placeholder="Otomatik seçim kapalıysa doldurun" autocomplete="given-name"></label><label>Doğum tarihi<input id="enroll-birthday" type="date" autocomplete="bday"></label>
+<p class="hint">Ek insan doğrulaması veya tanınmayan bir kayıt adımı çıkarsa ilgili profil açık bırakılır. API bekleme sürelerine uyulur; e-posta adresleri tahmin edilmesi zor adlarla oluşturulur.</p><button id="enroll-start" class="primary">Hesap oluşturmaya başla →</button><div id="enroll-status" class="events"></div></article></section>
+<section id="archive" class="tab" hidden>
+<article class="card narrow" id="preflight-panel" hidden>
+  <div class="card-title"><h2 id="preflight-title" tabindex="-1">Başlangıç kontrolleri</h2><button id="preflight-refresh" class="secondary">Yeniden kontrol et</button></div>
+  <ul id="preflight-list"></ul>
+</article>
+<article class="card narrow"><h2>Dosyalar ve doğrulama</h2><label>Eşzamanlı üretim profili<select id="production-profiles"><option value="1">1 profil</option><option value="2">2 profil</option><option value="3">3 profil</option><option value="4">4 profil</option><option value="5">5 profil</option><option value="6">6 profil</option><option value="7">7 profil</option><option value="8">8 profil</option></select></label><label>Chrome'un indirme klasörü<input id="download-root" placeholder="C:\Users\...\Downloads"></label><label>Kalıcı arşiv klasörü<input id="archive-root" placeholder="D:\MetaAI_Arsiv"></label><p class="hint">Yeni görseller doğrulandıktan sonra doğrudan akış adı klasöründe toplanır; hesap, tarih ve oturuma göre bölünmez. Akış bilgisi olmayanlar Akışsız klasörüne alınır. Önceki arşivler ve Chrome'un indirdiği ilk dosyalar korunur.</p><label class="choice"><input id="windows-autostart" type="checkbox"><span>Windows oturumu açıldığında arka planda başlat</span></label><label class="choice"><input id="allow-signup-password" type="checkbox"><span>Yeni hesap kaydında otomatik güçlü parola oluşturmaya izin ver<small>Yalnız parola oluşturma ekranında kullanılır; Windows ile şifrelenerek saklanır.</small></span></label><div class="actions"><button id="settings-save" class="primary">Ayarları kaydet</button><button id="audit" class="secondary">Kayıp dosyaları kontrol et</button><button id="export" class="secondary">Görsel listesini indir</button></div><p id="audit-result" role="status"></p></article>
+<article class="card narrow"><h2>Eklenti bağlantısı</h2><p>Mevcut Meta AI kütüphane indiricisi kullanılır. Yeni merkez bağlantısı için güncellenmiş eklentiyi yeniden yükle. Uygulamaya ait profiller eklentiyle birlikte açılır.</p><label>Eklenti klasörü<input id="extension-path" readonly></label><p id="mail-usage" class="hint"></p></article></section>
+<footer>Meta AI Üretim Merkezi · Yerel kayıt ve doğrulanmış arşiv</footer></main></body></html>

@@ -1,0 +1,12 @@
+META AI TOPLU İNDİRİCİ 2.1 — 23.11.2026
+
+OTOMATİK BAĞLANTI YENİLEME — 24.11.2026
+- 33 Node kuyruk testi geçti. Eski ama çalışan bağlantıdan devam, süresi dolan
+  bağlantının otomatik yenilenmesi, bekleme süresine uyma, duraklatmanın önceliği,
+  sekme/hesap ayrımı, worker yeniden açılınca isteğin korunması ve sınırlı tekrar sınandı.
+- Ayrı, girişsiz gerçek Chromium/MV3 eklentisiyle iki sentetik HTTPS akışı geçti:
+  Bekleyenleri indir tıklamasından sonra eski 403 bağlantısı yeni URL ile otomatik alındı;
+  mevcut ilk dosya tekrar alınmadı ve farklı bağlantıdaki aynı içerik ikinci kez kaydedilmedi.
+- Merkezin gerçek eklenti komut yolu da izole sınandı. İlk 403 sonrası otomatik
+  tarama yapıldı ve arşiv komutu kesilmeden başarılı sonuç verdi. Toplam 3 tekil dosya,
+  iki otomatik yenileme, sayfa hatası yok. Gerçek hesap veya merkezi canlı veritabanı kullanılmadı.

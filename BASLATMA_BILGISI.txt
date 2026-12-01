@@ -1,0 +1,14 @@
+Uygulama başlatıcı: META_AI_MERKEZ.bat
+Uygulama dosyaları: meta_ai_center
+Hesaplar, akışlar ve referanslar: meta_ai_center_data
+Varsayılan görsel arşivi: Gorsel_Arsivi
+Varsayılan tarayıcı indirme klasörü: Indirmeler
+
+Kurulum ve bakım
+Aynı META_AI_MERKEZ.bat başlatıcısı kullanılır. Başlangıç kontrolleri Arşiv ve ayarlar bölümündedir. Mod 2 bileşeni eksikse Aynı sohbet üretimi kullanılabilir.
+Yeni Excel ve kalite raporları Deneme_Sonuclari klasörüne kaydedilir. Geçici yüklemeler Gecici klasöründe tutulur. Kayıtlı tarayıcı profilleri, kaynak Excel dosyaları, referanslar ve arşiv mevcut yerlerindedir.
+
+Yedeği almak için META_AI_MERKEZ.bat --backup kullanılır. Yedek hedefi tek sefer için --destination ile, otomatik yedekler dahil kalıcı kullanım için Windows META_AI_BACKUP_ROOT ayarıyla seçilebilir. Hedef belirtilmezse uygun ayrı fiziksel disk aranır. Bulunamazsa kurulumdaki Yedekler klasörü kullanılır.
+SQLite yedeği Windows kullanıcısına bağlı olarak şifrelenir. Kaynak Excel kopyaları ve referans/arşiv dosya listesi pakete eklenir. Arşiv ve referans dosyalarının kendisi ayrıca korunmalıdır.
+Geri yükleme denemesi META_AI_MERKEZ.bat --restore-check "YEDEK_KLASORU" "BOS_TEST_KLASORU" ile ayrı klasöre yapılır. Yedeği açan Windows kullanıcı profili yedeği oluşturan profille aynı olmalıdır.
+Hazırlanan kod paketi META_AI_MERKEZ.bat --update-source "HAZIR_PAKET_KLASORU" ile Merkez kapalıyken yüklenir. Kod veya şema değişikliği yedek başarısızsa başlamaz.

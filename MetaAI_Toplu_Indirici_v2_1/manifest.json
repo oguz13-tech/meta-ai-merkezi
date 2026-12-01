@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Meta AI Kütüphane Toplu İndirici",
+  "version": "2.2.27",
+  "description": "Kendi Meta AI kütüphanenizi tarar; görselleri açılabilirlik, çözünürlük ve SHA-256 ile doğrulayarak indirir.",
+  "permissions": ["downloads", "storage", "alarms", "unlimitedStorage", "offscreen", "tabs", "scripting"],
+  "host_permissions": ["https://meta.ai/*", "https://www.meta.ai/*", "https://auth.meta.com/*", "https://*.fbcdn.net/*", "https://*.cdninstagram.com/*", "https://cdn.fbsbx.com/*", "http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{"matches": ["https://meta.ai/*", "https://www.meta.ai/*"], "js": ["common.js", "gallery.js", "cleanup.js", "content.js", "production.js"], "run_at": "document_idle"}, {"matches": ["https://auth.meta.com/*"], "js": ["production.js"], "run_at": "document_idle"}, {"matches": ["http://127.0.0.1/connect*"], "js": ["connect.js"], "run_at": "document_idle"}],
+  "action": {"default_title": "Meta AI Toplu İndirici 2.2", "default_popup": "popup.html"}
+}
